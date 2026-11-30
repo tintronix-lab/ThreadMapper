@@ -1,6 +1,6 @@
 {
   "name": "ThreadMapper Probe",
-  "version": "0.9.0",
+  "version": "0.12.0",
   "new_install_prompt_erase": true,
   "builds": [
     {

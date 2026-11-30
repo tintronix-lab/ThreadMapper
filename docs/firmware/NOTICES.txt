@@ -1,4 +1,4 @@
-ThreadMapper Probe firmware 0.9.0: third-party notices
+ThreadMapper Probe firmware 0.12.0: third-party notices
 
 The firmware image is built with ESP-IDF v5.5.5 and contains the open-source
 software listed here. Each part stays under its own licence, given in full
