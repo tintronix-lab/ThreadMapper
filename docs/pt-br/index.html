@@ -404,6 +404,20 @@
       </div>
     </div>
 
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-head"><h3>A sonda Ultra</h3><span class="tag probe">Chega no 2.9</span></div>
+      <p>A mesma sonda, numa placa com 8 MB de flash, a Waveshare ESP32-C6-Zero. Com o ThreadMapper 2.9, ela faz mais:</p>
+      <ul class="plain">
+        <li><b>Meses, não dias.</b> O registro dela guarda cerca de dois meses, então um padrão que volta toda semana aparece.</li>
+        <li><b>Cada roteador de borda testado.</b> Onde ela tiver entrado na sua malha, uma mensagem que sai do Wi-Fi, entra na malha e volta, passando por um roteador de borda de cada vez, aponta um que aparece na lista mas não roteia.</li>
+        <li><b>Zigbee ao lado do Thread.</b> As redes Zigbee em cada canal, e quais delas compartilham o canal da sua malha.</li>
+        <li><b>Cômodo por cômodo.</b> Leve-a num carregador portátil e veja quais roteadores ela ouve em cada cômodo.</li>
+        <li><b>Um arquivo para o Wireshark.</b> Todos os quadros no canal da sua malha durante alguns minutos. As mensagens continuam criptografadas; o arquivo mostra quem enviou para quem, quando e com que frequência.</li>
+        <li><b>Home Assistant.</b> As leituras dela via MQTT e, onde ela tiver entrado na sua malha, alertas quando um roteador de borda cai.</li>
+        <li><b>Atualizações pelo app.</b> Firmware novo pelo Wi-Fi, e a versão anterior de volta sozinha se a nova não iniciar.</li>
+      </ul>
+    </div>
+
     <p style="margin:1.75rem 0 0;color:var(--muted);font-size:.93rem">
       A placa é uma Seeed XIAO ESP32C6, de cerca de US$ 5 a 8, e a instalação do firmware leva uns dez minutos. A sonda faz parte do ThreadMapper Pro. <a href="probe-setup.html">Guia de configuração →</a>
       <br>

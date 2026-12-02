@@ -404,6 +404,20 @@
       </div>
     </div>
 
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-head"><h3>Sond Ultra</h3><span class="tag probe">Kommer i 2.9</span></div>
+      <p>Samma sond på ett kort med 8 MB flashminne, Waveshare ESP32-C6-Zero. Med ThreadMapper 2.9 kan den mer:</p>
+      <ul class="plain">
+        <li><b>Månader, inte dagar.</b> Den sparar ungefär två månaders mätningar, så ett mönster som återkommer varje vecka syns.</li>
+        <li><b>Varje gränsrouter testas.</b> Där den har anslutit till ditt mesh-nät skickar den ett meddelande från Wi-Fi in i mesh-nätet och tillbaka, genom en gränsrouter i taget, och pekar ut en som finns listad men inte routar.</li>
+        <li><b>Zigbee bredvid Thread.</b> Zigbee-näten på varje kanal, och vilka av dem som delar kanal med ditt mesh-nät.</li>
+        <li><b>Rum för rum.</b> Bär runt den på en powerbank och se vilka routrar den hör i varje rum.</li>
+        <li><b>En fil för Wireshark.</b> Varje ram på ditt mesh-näts kanal under några minuter. Meddelandena förblir krypterade; filen visar vem som skickade till vem, när och hur ofta.</li>
+        <li><b>Home Assistant.</b> Dess mätvärden över MQTT och, där den har anslutit till ditt mesh-nät, larm när en gränsrouter går ner.</li>
+        <li><b>Uppdateringar från appen.</b> Ny firmware över Wi-Fi, och den förra tillbaka av sig själv om den nya inte startar.</li>
+      </ul>
+    </div>
+
     <p style="margin:1.75rem 0 0;color:var(--muted);font-size:.93rem">
       Kortet är en Seeed XIAO ESP32C6, runt 5–8 dollar, och firmwaren installeras på ungefär tio minuter. Sonden ingår i ThreadMapper Pro. <a href="probe-setup.html">Installationsguide →</a>
       <br>

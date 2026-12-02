@@ -404,6 +404,20 @@
       </div>
     </div>
 
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-head"><h3>De probe Ultra</h3><span class="tag probe">Komt in 2.9</span></div>
+      <p>Dezelfde probe op een printplaatje met 8 MB flashgeheugen, de Waveshare ESP32-C6-Zero. Met ThreadMapper 2.9 kan hij meer:</p>
+      <ul class="plain">
+        <li><b>Maanden, geen dagen.</b> Hij bewaart ongeveer twee maanden aan meetwaarden, dus je ziet ook een patroon dat elke week terugkomt.</li>
+        <li><b>Elke border router getest.</b> Waar hij zich bij je mesh heeft aangesloten, stuurt hij een bericht van wifi de mesh in en weer terug, via telkens één border router, en noemt hij er een die wel in de lijst staat maar niet routeert.</li>
+        <li><b>Zigbee naast Thread.</b> De Zigbee-netwerken op elk kanaal, en welke daarvan het kanaal van je mesh delen.</li>
+        <li><b>Kamer voor kamer.</b> Neem hem mee op een powerbank en zie welke routers hij in elke kamer hoort.</li>
+        <li><b>Een bestand voor Wireshark.</b> Een paar minuten lang elk frame op het kanaal van je mesh. Berichten blijven versleuteld; het bestand laat zien wie naar wie zond, wanneer en hoe vaak.</li>
+        <li><b>Home Assistant.</b> Zijn meetwaarden via MQTT en, waar hij zich bij je mesh heeft aangesloten, een melding wanneer een border router uitvalt.</li>
+        <li><b>Updates vanuit de app.</b> Nieuwe firmware via wifi, en als de nieuwe niet opstart, zet hij vanzelf de vorige terug.</li>
+      </ul>
+    </div>
+
     <p style="margin:1.75rem 0 0;color:var(--muted);font-size:.93rem">
       Het printplaatje is een Seeed XIAO ESP32C6, ongeveer $5–8, en de firmware installeer je in ongeveer tien minuten. De probe hoort bij ThreadMapper Pro. <a href="probe-setup.html">Installatiegids →</a>
       <br>
