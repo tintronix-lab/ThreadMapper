@@ -1,0 +1,33 @@
+{
+  "name": "ThreadMapper Probe Ultra",
+  "version": "0.15.2",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "partition-table.bin",
+          "offset": 32768
+        },
+        {
+          "path": "ota-data.bin",
+          "offset": 61440
+        },
+        {
+          "path": "threadmapper-probe-ultra.bin",
+          "offset": 131072
+        }
+      ]
+    }
+  ],
+  "app": {
+    "path": "threadmapper-probe-ultra.bin",
+    "sha256": "8bb89b03c7e5e6118c5c0d4a406a7b2266db476f69ae32dae3d7405ea9f72cdf",
+    "bytes": 1708032
+  }
+}
