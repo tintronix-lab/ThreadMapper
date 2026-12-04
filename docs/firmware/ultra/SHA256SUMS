@@ -1,5 +1,5 @@
-# ThreadMapper Probe Ultra firmware 0.15.2, built with ESP-IDF v5.5.5, signed (#484)
-e8f304b7f5a40f1198fd8c088514f6158f1845fe9c6aaa897a0d7ef1e8cdc883  bootloader.bin
+# ThreadMapper Probe Ultra firmware 0.33.1, built with ESP-IDF v5.5.5, signed (#484)
+9daf9881b51ff17b6f887e8642b34e6fac480b12e57e6d465b7da4d490bc471c  bootloader.bin
 7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f  ota-data.bin
-1b86379629900670bd43147c3a873a424695a67765fd1bdb28b1bffc21be137a  partition-table.bin
-8bb89b03c7e5e6118c5c0d4a406a7b2266db476f69ae32dae3d7405ea9f72cdf  threadmapper-probe-ultra.bin
+be07509c665d8f15973310c2fc92c45bc9efbff34ac28e7034d3a3c5f5b465b5  partition-table.bin
+1001e2c62d9fa85516e7bc0e97282c4663778ae70390e00c7b56cfddc25e6cca  threadmapper-probe-ultra.bin
