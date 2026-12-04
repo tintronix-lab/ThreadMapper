@@ -1,6 +1,6 @@
 {
   "name": "ThreadMapper Probe Ultra",
-  "version": "0.33.2",
+  "version": "0.33.3",
   "new_install_prompt_erase": true,
   "builds": [
     {
@@ -27,7 +27,7 @@
   ],
   "app": {
     "path": "threadmapper-probe-ultra.bin",
-    "sha256": "2b2b0383632e513119bbeb2817aef00d8bb5b8895b5d164cd31180958fb16cb5",
+    "sha256": "3259ad81893a6cc86b56d7796309412691087f2205f46bf74273e87e80b04d9c",
     "bytes": 2428928
   }
 }
