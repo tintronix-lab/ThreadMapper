@@ -131,7 +131,7 @@
 <ul><li>riceve il nuovo firmware dall’app via Wi-Fi, e torna da sola a quello precedente se il nuovo non si avvia;</li><li>dove è entrata nella tua mesh, manda un messaggio dal Wi-Fi alla mesh e indietro attraverso un border router alla volta, e indica quello che risulta nell’elenco ma non instrada;</li><li>elenca le reti Zigbee su ogni canale, accanto alla tua mesh Thread;</li><li>va di stanza in stanza con un power bank, e dice quali router rileva in ciascuna;</li><li>cattura per qualche minuto ogni frame sul canale della tua mesh, in un file per Wireshark: i messaggi restano cifrati, e il file mostra chi ha inviato a chi, quando e con che frequenza;</li><li>invia le sue misure a Home Assistant via MQTT e, dove è entrata nella tua mesh, avvisa quando un border router cade.</li></ul>
 <p>Ciò che la sonda può leggere a casa tua è lo stesso descritto sopra. Finché ThreadMapper 2.9 non sarà uscito, qui non c’è un programma di installazione per la sonda Ultra: la scheda da comprare oggi è la XIAO.</p>
 <hr>
-<h2>Passaggio 1 — Installa il firmware</h2>
+<h2 id="step-1">Passaggio 1 — Installa il firmware</h2>
 <ol><li>Collega la scheda al computer.</li><li>Premi <strong>Installa il firmware della sonda</strong> qui sotto e scegli la porta chiamata <strong>USB JTAG/serial debug unit</strong>.</li><li>Premi <strong>Install ThreadMapper Probe</strong>. Chiede se cancellare il dispositivo: per una scheda nuova, spunta <strong>Erase device</strong>. Poi <strong>Next</strong>, e <strong>Install</strong>.</li></ol>
 <p>Solo per una scheda nuova. La cancellazione porta via con sé tutto ciò che è stato detto a una sonda: il suo Wi-Fi, la sua chiave e la sua rete Thread. Una sonda che funziona già viene invece aggiornata (vedi <em>Aggiornamento</em>), e se il programma di installazione lo chiede per una sonda così, lascia la casella senza spunta.</p>
 <div class="install">
@@ -149,7 +149,7 @@
 <pre><code>esptool.py --chip esp32c6 write_flash 0x20000 threadmapper-probe.bin</code></pre>
 <p>Le due immagini sono <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe-full.bin">threadmapper-probe-full.bin</a> e <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe.bin">threadmapper-probe.bin</a>. Poi apri la porta seriale della scheda con un qualsiasi programma di terminale, e dai alla sonda il suo Wi-Fi scrivendolo (passaggio 2, <em>Senza l’elenco</em>).</p>
 <hr>
-<h2>Passaggio 2 — Dalle il tuo Wi-Fi</h2>
+<h2 id="step-2">Passaggio 2 — Dalle il tuo Wi-Fi</h2>
 <p>Dopo una prima installazione, con <strong>Erase device</strong> spuntato, il programma di installazione passa da solo a <strong>Configure Wi-Fi</strong>. Se invece hai davanti il suo elenco di scelte, premi lì <strong>Connect to Wi-Fi</strong>.</p>
 <p>La sonda elenca le reti che rileva.</p>
 <ol><li>Sotto <strong>Network</strong>, scegli la tua.</li><li>Scrivi la sua password.</li><li>Premi <strong>Connect</strong>.</li></ol>
@@ -170,20 +170,20 @@ Restarting to join it. The light stays on once it has.</code></pre>
 <p>Non servono virgolette, e lettere come å, ä e ö vanno bene. La sonda non riscrive la password. La pagina invece la mostra mentre la scrivi, e la conserva nel proprio log finché non chiudi la finestra: è il tuo schermo, quindi prima guardati alle spalle.</p>
 <p>Ricevuta una rete in questo modo, la sonda si riavvia per entrarci e non l’ha provata prima. Se la sua spia torna a un breve lampo ogni due secondi, ha provato dieci volte, non è riuscita a entrare e ha dimenticato la rete.</p>
 <hr>
-<h2>Passaggio 3 — Collega l’app</h2>
+<h2 id="step-3">Passaggio 3 — Collega l’app</h2>
 <p>Aspetta che la spia resti accesa. Sull’iPhone, apri ThreadMapper e vai in <strong>Impostazioni → Sonda ThreadMapper</strong>. Con il telefono sullo stesso Wi-Fi, la sonda compare sotto <strong>In questa rete</strong>: sceglila. <strong>Prova la connessione</strong> dice poi che cos’è la sonda e in che stato si trova.</p>
 <p>Se l’app non la elenca, chiedi alla sonda dov’è: chiudi la finestra del programma di installazione, premi di nuovo il pulsante di installazione, scegli la porta, apri <strong>Logs &amp; Console</strong> e scrivi <code>status</code>. Una delle sue righe è l’indirizzo da scrivere nell’app:</p>
 <pre><code>in the app: http://192.168.1.50:8099</code></pre>
 <p>Un giorno il tuo router potrebbe dare alla sonda un altro indirizzo. L’app riconosce la sonda da qualcosa di più del suo indirizzo: quando è aperta, e con il telefono sullo stesso Wi-Fi, ritrova la sonda da sola.</p>
 <p>Il cavo ha fatto il suo lavoro. Scollega la scheda e mettila su un caricabatterie, da qualche parte al centro della casa piuttosto che dietro il router: la sonda rileva ciò che le sta vicino.</p>
 <hr>
-<h2>Passaggio 4 — Dai la chiave al tuo iPhone</h2>
+<h2 id="step-4">Passaggio 4 — Dai la chiave al tuo iPhone</h2>
 <p>Una sonda senza chiave risponde a chiunque sia sul tuo Wi-Fi. Questo comprende i nomi delle reti Wi-Fi che rileva, e richieste che portano la sua radio fuori dal canale della tua mesh per alcuni secondi alla volta.</p>
 <p>Premi due volte il pulsante <strong>B</strong> della scheda, una pressione subito dopo l’altra. (Non <strong>R</strong>: quello riavvia la sonda.) La spia lampeggia due volte al secondo, per tre minuti o finché un telefono non ha preso la chiave. Nell’app, in <strong>Impostazioni → Sonda ThreadMapper</strong>, tocca <strong>Ottieni la chiave</strong>.</p>
 <p>Da quel momento la sonda fa ciò che costa tempo alla sua radio solo per un telefono che ha la chiave. La chiave dimostra chi sta chiedendo; non nasconde nulla. Le risposte continuano ad attraversare il tuo Wi-Fi non cifrate, e così anche la chiave, una volta, quando viene data a un telefono.</p>
 <p>Un solo telefono alla volta ha la chiave. Un secondo telefono a cui viene data la toglie al primo.</p>
 <hr>
-<h2>Passaggio 5 — Dalle la tua rete Thread</h2>
+<h2 id="step-5">Passaggio 5 — Dalle la tua rete Thread</h2>
 <p>Salta questo passaggio se la tua casa è la prima riga della tabella qui sopra.</p>
 <p>La sonda entra in una rete Thread con il <em>dataset attivo</em> di quella rete, una stringa di circa duecento cifre esadecimali che contiene la chiave della rete.</p>
 <ul><li><strong>Home Assistant:</strong> apri la sua pagina Thread, <em>Settings → Connectivity → Thread</em>, o nelle versioni meno recenti <em>Settings → Devices &amp; services → Thread → Configure</em> (i nomi dei menu sono quelli inglesi di Home Assistant). Accanto alla tua rete c’è un pulsante di informazioni, e ciò che mostra termina con <strong>Active dataset TLVs</strong>: copialo. Se la rete appartiene ad Apple Home, Home Assistant deve prima riceverla: apri la stessa pagina nell’app Companion sul tuo iPhone e scegli <em>Send credentials to Home Assistant</em>.</li><li><strong>OpenThread Border Router:</strong> <code>sudo ot-ctl dataset active -x</code></li></ul>

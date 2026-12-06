@@ -131,7 +131,7 @@
 <ul><li>nieuwe firmware vanuit de app via wifi binnenhalen, en vanzelf teruggaan naar de vorige als de nieuwe niet opstart;</li><li>waar hij zich bij je mesh heeft aangesloten, een bericht van wifi de mesh in en weer terug sturen, via elke border router om de beurt, en er een noemen die wel in de lijst staat maar niet routeert;</li><li>de Zigbee-netwerken op elk kanaal naast je Thread-mesh opsommen;</li><li>op een powerbank van kamer naar kamer gaan, en zeggen welke routers hij in elke kamer hoort;</li><li>een paar minuten lang elk frame op het kanaal van je mesh opnemen, als bestand voor Wireshark: berichten blijven versleuteld, en het bestand laat zien wie naar wie zond, wanneer en hoe vaak;</li><li>zijn meetwaarden via MQTT naar Home Assistant sturen en, waar hij zich bij je mesh heeft aangesloten, een melding geven wanneer een border router uitvalt.</li></ul>
 <p>Wat de probe in je huis kan uitlezen, is hetzelfde als hierboven. Tot ThreadMapper 2.9 uit is, staat hier geen installatieprogramma voor de Ultra: het printplaatje om vandaag te kopen is de XIAO.</p>
 <hr>
-<h2>Stap 1 — Installeer de firmware</h2>
+<h2 id="step-1">Stap 1 — Installeer de firmware</h2>
 <ol><li>Sluit het printplaatje aan op de computer.</li><li>Druk hieronder op <strong>Installeer de probe-firmware</strong> en kies de poort met de naam <strong>USB JTAG/serial debug unit</strong>.</li><li>Druk op <strong>Install ThreadMapper Probe</strong>. Het installatieprogramma vraagt of het apparaat moet worden gewist: vink bij een nieuw printplaatje <strong>Erase device</strong> aan. Daarna <strong>Next</strong>, en <strong>Install</strong>.</li></ol>
 <p>Alleen bij een nieuw printplaatje. Wissen neemt alles mee wat een probe is verteld: zijn wifi, zijn sleutel en zijn Thread-netwerk. Een probe die al werkt, wordt in plaats daarvan bijgewerkt (zie <em>Bijwerken</em>), en als het installatieprogramma dit bij zo’n probe vraagt, laat je het vakje leeg.</p>
 <div class="install">
@@ -149,7 +149,7 @@
 <pre><code>esptool.py --chip esp32c6 write_flash 0x20000 threadmapper-probe.bin</code></pre>
 <p>De twee images zijn <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe-full.bin">threadmapper-probe-full.bin</a> en <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe.bin">threadmapper-probe.bin</a>. Open daarna de seriële poort van het printplaatje met een terminalprogramma naar keuze, en geef de probe zijn wifi door te typen (stap 2, <em>Zonder de lijst</em>).</p>
 <hr>
-<h2>Stap 2 — Geef hem je wifi</h2>
+<h2 id="step-2">Stap 2 — Geef hem je wifi</h2>
 <p>Na een eerste installatie, met <strong>Erase device</strong> aangevinkt, gaat het installatieprogramma vanzelf verder met <strong>Configure Wi-Fi</strong>. Zie je in plaats daarvan de lijst met keuzes, druk daar dan op <strong>Connect to Wi-Fi</strong>.</p>
 <p>De probe toont de netwerken die hij hoort.</p>
 <ol><li>Kies onder <strong>Network</strong> jouw netwerk.</li><li>Typ het wachtwoord ervan.</li><li>Druk op <strong>Connect</strong>.</li></ol>
@@ -170,20 +170,20 @@ Restarting to join it. The light stays on once it has.</code></pre>
 <p>Niets heeft aanhalingstekens nodig, en letters als å, ä en ö zijn geen probleem. De probe schrijft het wachtwoord niet terug. De pagina toont het wel terwijl je typt, en bewaart het in haar log tot je het venster sluit: het is je eigen scherm, dus kijk eerst even over je schouder.</p>
 <p>Krijgt de probe op deze manier een netwerk, dan start hij opnieuw op om er verbinding mee te maken, en heeft hij het niet eerst geprobeerd. Gaat zijn lampje terug naar één korte flits elke twee seconden, dan heeft hij het tien keer geprobeerd, kon hij geen verbinding maken en is hij het netwerk vergeten.</p>
 <hr>
-<h2>Stap 3 — Verbind de app</h2>
+<h2 id="step-3">Stap 3 — Verbind de app</h2>
 <p>Wacht tot het lampje blijft branden. Open ThreadMapper op de iPhone en ga naar <strong>Instellingen → ThreadMapper-probe</strong>. Zit de telefoon op dezelfde wifi, dan staat de probe onder <strong>Op dit netwerk</strong>: kies hem. <strong>Test verbinding</strong> zegt daarna wat de probe is en hoe hij ervoor staat.</p>
 <p>Toont de app hem niet, vraag de probe dan waar hij is: sluit het venster van het installatieprogramma, druk opnieuw op de installatieknop, kies de poort, open <strong>Logs &amp; Console</strong> en typ <code>status</code>. Een van de regels is het adres dat je in de app typt:</p>
 <pre><code>in the app: http://192.168.1.50:8099</code></pre>
 <p>Je router kan de probe op een dag een ander adres geven. De app kent de probe aan meer dan zijn adres: is de app open en zit de telefoon op dezelfde wifi, dan vindt de app de probe vanzelf terug.</p>
 <p>De kabel heeft zijn werk gedaan. Koppel het printplaatje los en hang het aan een oplader, ergens midden in huis in plaats van achter de router: de probe hoort wat er dicht bij hem is.</p>
 <hr>
-<h2>Stap 4 — Geef je iPhone de sleutel</h2>
+<h2 id="step-4">Stap 4 — Geef je iPhone de sleutel</h2>
 <p>Een probe zonder sleutel antwoordt iedereen op je wifi. Dat geldt ook voor de namen van de wifi-netwerken die hij hoort, en voor verzoeken die zijn radio seconden achter elkaar van het kanaal van je mesh halen.</p>
 <p>Druk twee keer op de knop <strong>B</strong> van het printplaatje, direct na elkaar. (Niet <strong>R</strong>: die start de probe opnieuw op.) Het lampje knippert twee keer per seconde, drie minuten lang of tot een telefoon de sleutel heeft opgehaald. Tik in de app, onder <strong>Instellingen → ThreadMapper-probe</strong>, op <strong>Haal de sleutel op</strong>.</p>
 <p>Vanaf dan doet de probe wat zijn radio tijd kost alleen voor een telefoon die de sleutel heeft. De sleutel bewijst wie er vraagt; hij verbergt niets. Antwoorden gaan nog steeds onversleuteld over je wifi, en dat doet ook de sleutel, één keer, wanneer een telefoon hem krijgt.</p>
 <p>Eén telefoon tegelijk heeft de sleutel. Een tweede telefoon die hem krijgt, neemt hem van de eerste af.</p>
 <hr>
-<h2>Stap 5 — Geef hem je Thread-netwerk</h2>
+<h2 id="step-5">Stap 5 — Geef hem je Thread-netwerk</h2>
 <p>Sla dit over als je huis de eerste rij van de tabel hierboven is.</p>
 <p>De probe sluit zich bij een Thread-netwerk aan met de <em>actieve dataset</em> van dat netwerk, een reeks van zo’n tweehonderd hexadecimale cijfers die de sleutel van het netwerk bevat.</p>
 <ul><li><strong>Home Assistant:</strong> open de Thread-pagina, <em>Settings → Connectivity → Thread</em>, of in oudere versies <em>Settings → Devices &amp; services → Thread → Configure</em> (de menunamen zijn de Engelse van Home Assistant). Naast je netwerk staat een informatieknop, en wat die toont, eindigt met <strong>Active dataset TLVs</strong>: kopieer dat. Is het netwerk van Apple Home, dan moet Home Assistant het eerst krijgen: open dezelfde pagina in de Companion-app op je iPhone en kies <em>Send credentials to Home Assistant</em>.</li><li><strong>OpenThread border router:</strong> <code>sudo ot-ctl dataset active -x</code></li></ul>

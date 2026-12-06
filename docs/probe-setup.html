@@ -131,7 +131,7 @@
 <ul><li>takes new firmware from the app over Wi-Fi, and goes back to the one before by itself if the new one does not start;</li><li>where it has joined your mesh, sends a message from Wi-Fi into the mesh and back through each border router in turn, and names one that is listed but does not route;</li><li>lists the Zigbee networks on each channel beside your Thread mesh;</li><li>goes room to room on a power bank, and says which routers it hears in each room;</li><li>captures every frame on your mesh&#x27;s channel for a few minutes, as a file for Wireshark: messages stay encrypted, and the file shows who sent to whom, when, and how often;</li><li>sends its readings to Home Assistant over MQTT, and, where it has joined your mesh, alerts when a border router goes down.</li></ul>
 <p>What the probe can read in your home is the same as above. Until ThreadMapper 2.9 is out there is no installer for the Ultra here: the XIAO is the board to buy today.</p>
 <hr>
-<h2>Step 1 — Install the firmware</h2>
+<h2 id="step-1">Step 1 — Install the firmware</h2>
 <ol><li>Plug the board into the computer.</li><li>Press <strong>Install the probe firmware</strong> below and choose the port named <strong>USB JTAG/serial debug unit</strong>.</li><li>Press <strong>Install ThreadMapper Probe</strong>. It asks whether to erase the device: for a new board, tick <strong>Erase device</strong>. Then <strong>Next</strong>, and <strong>Install</strong>.</li></ol>
 <p>Only for a new board. Erasing takes everything a probe was told with it: its Wi-Fi, its key and its Thread network. A probe that already works is updated instead (see <em>Updating</em>), and if the installer asks this of one, leave the box unticked.</p>
 <div class="install">
@@ -149,7 +149,7 @@
 <pre><code>esptool.py --chip esp32c6 write_flash 0x20000 threadmapper-probe.bin</code></pre>
 <p>The two images are <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe-full.bin">threadmapper-probe-full.bin</a> and <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe.bin">threadmapper-probe.bin</a>. Then open the board&#x27;s serial port with any terminal program, and give the probe its Wi-Fi by typing (step 2, <em>Without the list</em>).</p>
 <hr>
-<h2>Step 2 — Give it your Wi-Fi</h2>
+<h2 id="step-2">Step 2 — Give it your Wi-Fi</h2>
 <p>After a first install, with <strong>Erase device</strong> ticked, the installer goes on to <strong>Configure Wi-Fi</strong> by itself. If you are looking at its list of choices instead, press <strong>Connect to Wi-Fi</strong> there.</p>
 <p>The probe lists the networks it hears.</p>
 <ol><li>Under <strong>Network</strong>, choose yours.</li><li>Type its password.</li><li>Press <strong>Connect</strong>.</li></ol>
@@ -170,20 +170,20 @@ Restarting to join it. The light stays on once it has.</code></pre>
 <p>Nothing needs quotes, and letters such as å, ä and ö are fine. The probe does not write the password back. The page does show it as you type, and keeps it in its log until you close the window: it is your own screen, so look over your shoulder first.</p>
 <p>Given a network this way, the probe restarts to join it and has not tried it first. If its light goes back to one short flash every two seconds, it tried ten times, could not join, and has forgotten the network.</p>
 <hr>
-<h2>Step 3 — Connect the app</h2>
+<h2 id="step-3">Step 3 — Connect the app</h2>
 <p>Wait for the light to stay on. On the iPhone, open ThreadMapper and go to <strong>Settings → ThreadMapper Probe</strong>. With the phone on the same Wi-Fi, the probe is listed under <strong>On This Network</strong>: choose it. <strong>Test Connection</strong> then says what the probe is and where it stands.</p>
 <p>If the app does not list it, ask the probe where it is: close the installer&#x27;s window, press the install button again, choose the port, open <strong>Logs &amp; Console</strong> and type <code>status</code>. One of its lines is the address to type into the app:</p>
 <pre><code>in the app: http://192.168.1.50:8099</code></pre>
 <p>Your router may give the probe another address one day. The app knows the probe by more than its address: open, and with the phone on the same Wi-Fi, it finds the probe again by itself.</p>
 <p>The cable has done its work. Unplug the board and put it on a charger, somewhere in the middle of the home rather than behind the router: the probe hears what is near it.</p>
 <hr>
-<h2>Step 4 — Give your iPhone the key</h2>
+<h2 id="step-4">Step 4 — Give your iPhone the key</h2>
 <p>A probe with no key answers anyone on your Wi-Fi. That includes the names of the Wi-Fi networks it hears, and requests that take its radio off your mesh&#x27;s channel for seconds at a time.</p>
 <p>Press the board&#x27;s <strong>B</strong> button twice, one press right after the other. (Not <strong>R</strong>: that one restarts the probe.) The light flashes twice a second, for three minutes or until a phone has taken the key. In the app, under <strong>Settings → ThreadMapper Probe</strong>, tap <strong>Get the Key</strong>.</p>
 <p>From then on the probe does what costs its radio time only for a phone that holds the key. The key proves who is asking; it hides nothing. Answers still cross your Wi-Fi unencrypted, and so does the key, once, when a phone is given it.</p>
 <p>One phone holds the key at a time. A second phone that is given it takes it from the first.</p>
 <hr>
-<h2>Step 5 — Give it your Thread network</h2>
+<h2 id="step-5">Step 5 — Give it your Thread network</h2>
 <p>Skip this if your home is the first row of the table above.</p>
 <p>The probe joins a Thread network with that network&#x27;s <em>active dataset</em>, a string of some two hundred hex digits that holds the network&#x27;s key.</p>
 <ul><li><strong>Home Assistant:</strong> open its Thread page, <em>Settings → Connectivity → Thread</em>, or in older versions <em>Settings → Devices &amp; services → Thread → Configure</em>. Beside your network is an information button, and what it shows ends with <strong>Active dataset TLVs</strong>: copy that. If the network belongs to Apple Home, Home Assistant has to be given it first: open the same page in the Companion app on your iPhone and choose <em>Send credentials to Home Assistant</em>.</li><li><strong>OpenThread Border Router:</strong> <code>sudo ot-ctl dataset active -x</code></li></ul>

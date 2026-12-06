@@ -131,7 +131,7 @@
 <ul><li>アプリからWi-Fi経由で新しいファームウェアを受け取り、新しいものが起動しなければ、自動的に以前のものに戻ります。</li><li>プローブがメッシュに参加している場合は、Wi-Fiからメッシュに入って戻ってくるメッセージを、ボーダールーターを1台ずつ順に経由させて送り、一覧に載っているのにルーティングしていないボーダールーターがあれば、その名前を示します。</li><li>Threadメッシュと並べて、各チャンネルにあるZigbeeネットワークを一覧表示します。</li><li>モバイルバッテリーにつないで部屋から部屋へ持ち歩くと、各部屋でどのルーターを受信しているかを示します。</li><li>メッシュのチャンネル上のすべてのフレームを数分間キャプチャし、Wireshark用のファイルにします。メッセージは暗号化されたままで、ファイルからわかるのは、誰が誰に、いつ、どのくらいの頻度で送ったかです。</li><li>測定値をMQTTでHome Assistantに送り、プローブがメッシュに参加している場合は、ボーダールーターが停止したときにアラートを出します。</li></ul>
 <p>あなたの家でプローブが読み取れるものは、上で説明したとおりで変わりません。ThreadMapper 2.9が出るまで、このページにUltra用のインストーラはありません。今買うボードはXIAOです。</p>
 <hr>
-<h2>ステップ1 — ファームウェアをインストールする</h2>
+<h2 id="step-1">ステップ1 — ファームウェアをインストールする</h2>
 <ol><li>ボードをパソコンに接続します。</li><li>下の<strong>プローブのファームウェアをインストール</strong>を押し、<strong>USB JTAG/serial debug unit</strong>という名前のポートを選びます。</li><li><strong>Install ThreadMapper Probe</strong>を押します。デバイスを消去するかどうかを尋ねられます: 新しいボードの場合は、<strong>Erase device</strong>にチェックを入れてください。続いて<strong>Next</strong>、<strong>Install</strong>の順に押します。</li></ol>
 <p>新しいボードの場合だけです。消去すると、プローブに教えた内容がすべて一緒に失われます: Wi-Fi、キー、Threadネットワークです。すでに動いているプローブは、消去せずにアップデートします（<em>アップデート</em>を参照）。そのようなプローブについてインストーラがこれを尋ねてきたら、チェックボックスは空のままにしてください。</p>
 <div class="install">
@@ -149,7 +149,7 @@
 <pre><code>esptool.py --chip esp32c6 write_flash 0x20000 threadmapper-probe.bin</code></pre>
 <p>2つのイメージは<a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe-full.bin">threadmapper-probe-full.bin</a>と<a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe.bin">threadmapper-probe.bin</a>です。そのあと、任意のターミナルソフトでボードのシリアルポートを開き、文字を入力してプローブにWi-Fiを教えます（ステップ2、<em>一覧を使わない場合</em>）。</p>
 <hr>
-<h2>ステップ2 — プローブにWi-Fiを教える</h2>
+<h2 id="step-2">ステップ2 — プローブにWi-Fiを教える</h2>
 <p><strong>Erase device</strong>にチェックを入れた初回のインストールのあとは、インストーラが自動的に<strong>Configure Wi-Fi</strong>へ進みます。代わりにインストーラの選択肢の一覧が表示されている場合は、そこで<strong>Connect to Wi-Fi</strong>を押してください。</p>
 <p>プローブが、受信しているネットワークを一覧表示します。</p>
 <ol><li><strong>Network</strong>で自分のネットワークを選びます。</li><li>そのパスワードを入力します。</li><li><strong>Connect</strong>を押します。</li></ol>
@@ -170,20 +170,20 @@ Restarting to join it. The light stays on once it has.</code></pre>
 <p>引用符は不要で、å、ä、öのような文字も問題ありません。プローブはパスワードを書き戻しません。ただし、ページには入力中のパスワードが表示され、ウィンドウを閉じるまでページのログに残ります: 画面はあなた自身のものですから、まず背後に人がいないか確かめてください。</p>
 <p>この方法でネットワークを教えた場合、プローブは接続のために再起動しますが、事前にそのネットワークを試してはいません。ランプが2秒に1回の短い点滅に戻ったら、10回試して接続できず、そのネットワークを忘れたということです。</p>
 <hr>
-<h2>ステップ3 — アプリを接続する</h2>
+<h2 id="step-3">ステップ3 — アプリを接続する</h2>
 <p>ランプが点灯したままになるまで待ちます。iPhoneでThreadMapperを開き、<strong>設定 → ThreadMapperプローブ</strong>に進みます。iPhoneが同じWi-Fiにつながっていれば、プローブが<strong>このネットワーク上</strong>の欄に表示されます: それを選んでください。そのあと<strong>接続をテスト</strong>で、プローブが何であるか、どういう状態にあるかがわかります。</p>
 <p>アプリの一覧にプローブが出ない場合は、プローブに居場所を尋ねます: インストーラのウィンドウを閉じ、インストールボタンをもう一度押してポートを選び、<strong>Logs &amp; Console</strong>を開いて<code>status</code>と入力してください。表示される行の1つが、アプリに入力するアドレスです:</p>
 <pre><code>in the app: http://192.168.1.50:8099</code></pre>
 <p>ルーターがいつか、プローブに別のアドレスを割り当てるかもしれません。アプリは、アドレス以外の情報でもプローブを見分けています: アプリを開いていて、iPhoneが同じWi-Fiにつながっていれば、アプリが自分でプローブを見つけ直します。</p>
 <p>ケーブルの役目はここまでです。ボードを抜いて充電器に挿し、ルーターの裏ではなく、家の中ほどのどこかに置いてください: プローブが受信するのは、近くにあるものです。</p>
 <hr>
-<h2>ステップ4 — iPhoneにキーを渡す</h2>
+<h2 id="step-4">ステップ4 — iPhoneにキーを渡す</h2>
 <p>キーのないプローブは、Wi-Fi上の誰にでも応答します。それには、プローブが受信しているWi-Fiネットワークの名前も、プローブの無線を一度に数秒間メッシュのチャンネルから離れさせる要求も含まれます。</p>
 <p>ボードの<strong>B</strong>ボタンを、間を置かずに続けて2回押します。（<strong>R</strong>ではありません: そちらはプローブを再起動します。）ランプが1秒に2回点滅します。これは3分間、またはiPhoneがキーを受け取るまで続きます。アプリの<strong>設定 → ThreadMapperプローブ</strong>で、<strong>キーを取得</strong>をタップしてください。</p>
 <p>それ以降、プローブは、無線の時間を使う処理を、キーを持つiPhoneのためにだけ行います。キーは誰が要求しているかを証明するもので、何も隠しません。応答はこれまでどおり暗号化されずにWi-Fi上を流れ、キー自体も、iPhoneに渡されるときに一度、暗号化されずに流れます。</p>
 <p>キーを持つのは、一度に1台のiPhoneだけです。2台目のiPhoneにキーが渡されると、1台目はキーを失います。</p>
 <hr>
-<h2>ステップ5 — プローブにThreadネットワークを教える</h2>
+<h2 id="step-5">ステップ5 — プローブにThreadネットワークを教える</h2>
 <p>あなたの家が上の表の最初の行に当てはまる場合は、このステップを飛ばしてください。</p>
 <p>プローブがThreadネットワークに参加するには、<em>アクティブデータセット</em>（active dataset）を使います。そのネットワークのもので、ネットワークのキーを含む、16進数で200桁ほどの文字列です。</p>
 <ul><li><strong>Home Assistant:</strong> Threadのページを開きます: <em>Settings → Connectivity → Thread</em>、古いバージョンでは、<em>Settings → Devices &amp; services → Thread → Configure</em>です（メニュー名はHome Assistantの英語表示のものです）。自分のネットワークの横に情報ボタンがあり、そこに表示される内容の最後が<strong>Active dataset TLVs</strong>です: それをコピーしてください。ネットワークがApple Homeのものである場合は、先にHome Assistantへ渡しておく必要があります: iPhoneのCompanionアプリで同じページを開き、<em>Send credentials to Home Assistant</em>を選びます。</li><li><strong>OpenThreadボーダールーター:</strong> <code>sudo ot-ctl dataset active -x</code></li></ul>

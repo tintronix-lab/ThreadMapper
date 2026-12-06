@@ -131,7 +131,7 @@
 <ul><li>recevoir un nouveau micrologiciel depuis l’app par Wi-Fi, et revenir d’elle-même au précédent si le nouveau ne démarre pas ;</li><li>là où elle a rejoint votre maillage, envoyer un message du Wi-Fi vers le maillage et retour en passant tour à tour par chaque routeur de bordure, et désigner un routeur qui figure dans la liste mais ne route pas ;</li><li>lister les réseaux Zigbee présents sur chaque canal, à côté de votre maillage Thread ;</li><li>aller de pièce en pièce sur une batterie externe, et indiquer quels routeurs elle entend dans chaque pièce ;</li><li>capturer toutes les trames sur le canal de votre maillage pendant quelques minutes, dans un fichier pour Wireshark : les messages restent chiffrés, et le fichier montre qui a envoyé à qui, quand et à quelle fréquence ;</li><li>envoyer ses mesures à Home Assistant via MQTT et, là où elle a rejoint votre maillage, donner l’alerte quand un routeur de bordure tombe.</li></ul>
 <p>Ce que la sonde peut lire chez vous reste tel que décrit plus haut. Tant que ThreadMapper 2.9 n’est pas sorti, il n’y a pas ici de programme d’installation pour l’Ultra : la carte à acheter aujourd’hui est la XIAO.</p>
 <hr>
-<h2>Étape 1 — Installer le micrologiciel</h2>
+<h2 id="step-1">Étape 1 — Installer le micrologiciel</h2>
 <ol><li>Branchez la carte sur l’ordinateur.</li><li>Cliquez sur <strong>Installer le micrologiciel de la sonde</strong> ci-dessous et choisissez le port nommé <strong>USB JTAG/serial debug unit</strong>.</li><li>Cliquez sur <strong>Install ThreadMapper Probe</strong>. Le programme d’installation demande s’il faut effacer l’appareil : pour une carte neuve, cochez <strong>Erase device</strong>. Puis <strong>Next</strong>, et <strong>Install</strong>.</li></ol>
 <p>Uniquement pour une carte neuve. L’effacement emporte tout ce qu’une sonde a reçu : son Wi-Fi, sa clé et son réseau Thread. Une sonde qui fonctionne déjà se met à jour à la place (voir <em>Mise à jour</em>), et si le programme d’installation pose cette question pour l’une d’elles, laissez la case décochée.</p>
 <div class="install">
@@ -149,7 +149,7 @@
 <pre><code>esptool.py --chip esp32c6 write_flash 0x20000 threadmapper-probe.bin</code></pre>
 <p>Les deux images sont <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe-full.bin">threadmapper-probe-full.bin</a> et <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe.bin">threadmapper-probe.bin</a>. Ouvrez ensuite le port série de la carte avec n’importe quel programme de terminal, et donnez son Wi-Fi à la sonde en le tapant (étape 2, <em>Sans la liste</em>).</p>
 <hr>
-<h2>Étape 2 — Lui donner votre Wi-Fi</h2>
+<h2 id="step-2">Étape 2 — Lui donner votre Wi-Fi</h2>
 <p>Après une première installation, avec <strong>Erase device</strong> coché, le programme d’installation passe de lui-même à <strong>Configure Wi-Fi</strong>. Si vous voyez plutôt sa liste de choix, cliquez-y sur <strong>Connect to Wi-Fi</strong>.</p>
 <p>La sonde liste les réseaux qu’elle entend.</p>
 <ol><li>Sous <strong>Network</strong>, choisissez le vôtre.</li><li>Saisissez son mot de passe.</li><li>Cliquez sur <strong>Connect</strong>.</li></ol>
@@ -170,20 +170,20 @@ Restarting to join it. The light stays on once it has.</code></pre>
 <p>Rien n’a besoin de guillemets, et les lettres accentuées comme é, à ou ç ne posent pas de problème. La sonde ne réaffiche pas le mot de passe. La page, elle, l’affiche pendant que vous le tapez, et le garde dans son journal jusqu’à ce que vous fermiez la fenêtre : c’est votre propre écran, alors regardez d’abord par-dessus votre épaule.</p>
 <p>Quand elle reçoit un réseau de cette façon, la sonde redémarre pour le rejoindre sans l’avoir essayé au préalable. Si son voyant revient à un bref clignotement toutes les deux secondes, c’est qu’elle a essayé dix fois, n’a pas pu le rejoindre et a oublié le réseau.</p>
 <hr>
-<h2>Étape 3 — Connecter l’app</h2>
+<h2 id="step-3">Étape 3 — Connecter l’app</h2>
 <p>Attendez que le voyant reste allumé. Sur l’iPhone, ouvrez ThreadMapper et allez dans <strong>Réglages → Sonde ThreadMapper</strong>. Quand le téléphone est sur le même Wi-Fi, la sonde figure sous <strong>Sur ce réseau</strong> : choisissez-la. <strong>Tester la connexion</strong> indique alors ce qu’est la sonde et où elle en est.</p>
 <p>Si l’app ne la liste pas, demandez à la sonde où elle se trouve : fermez la fenêtre du programme d’installation, cliquez de nouveau sur le bouton d’installation, choisissez le port, ouvrez <strong>Logs &amp; Console</strong> et tapez <code>status</code>. L’une de ses lignes est l’adresse à saisir dans l’app :</p>
 <pre><code>in the app: http://192.168.1.50:8099</code></pre>
 <p>Votre routeur donnera peut-être un jour une autre adresse à la sonde. L’app connaît la sonde par autre chose que son adresse : une fois ouverte, et avec le téléphone sur le même Wi-Fi, elle retrouve la sonde toute seule.</p>
 <p>Le câble a fait son travail. Débranchez la carte et mettez-la sur un chargeur, quelque part au milieu de la maison plutôt que derrière le routeur : la sonde entend ce qui est près d’elle.</p>
 <hr>
-<h2>Étape 4 — Donner la clé à votre iPhone</h2>
+<h2 id="step-4">Étape 4 — Donner la clé à votre iPhone</h2>
 <p>Une sonde sans clé répond à n’importe qui sur votre Wi-Fi. Cela comprend les noms des réseaux Wi-Fi qu’elle entend, et des demandes qui éloignent sa radio du canal de votre maillage pendant plusieurs secondes à chaque fois.</p>
 <p>Appuyez deux fois sur le bouton <strong>B</strong> de la carte, coup sur coup. (Pas <strong>R</strong> : celui-là redémarre la sonde.) Le voyant clignote deux fois par seconde, pendant trois minutes ou jusqu’à ce qu’un téléphone ait pris la clé. Dans l’app, sous <strong>Réglages → Sonde ThreadMapper</strong>, touchez <strong>Obtenir la clé</strong>.</p>
 <p>Dès lors, la sonde ne fait ce qui coûte du temps à sa radio que pour un téléphone qui détient la clé. La clé prouve qui demande ; elle ne cache rien. Les réponses continuent de traverser votre Wi-Fi sans être chiffrées, et la clé aussi, une fois, quand un téléphone la reçoit.</p>
 <p>Un seul téléphone détient la clé à la fois. Un second téléphone qui la reçoit la prend au premier.</p>
 <hr>
-<h2>Étape 5 — Lui donner votre réseau Thread</h2>
+<h2 id="step-5">Étape 5 — Lui donner votre réseau Thread</h2>
 <p>Passez cette étape si votre maison est la première ligne du tableau ci-dessus.</p>
 <p>La sonde rejoint un réseau Thread avec le <em>jeu de données actif</em> (« active dataset ») de ce réseau, une chaîne de quelque deux cents chiffres hexadécimaux qui contient la clé du réseau.</p>
 <ul><li><strong>Home Assistant :</strong> ouvrez sa page Thread, <em>Settings → Connectivity → Thread</em>, ou dans les versions plus anciennes <em>Settings → Devices &amp; services → Thread → Configure</em> (ce sont les noms de menus de Home Assistant en anglais). À côté de votre réseau se trouve un bouton d’information, et ce qu’il affiche se termine par <strong>Active dataset TLVs</strong> : copiez cela. Si le réseau appartient à Apple Home, il faut d’abord le donner à Home Assistant : ouvrez la même page dans l’app Companion sur votre iPhone et choisissez <em>Send credentials to Home Assistant</em>.</li><li><strong>Routeur de bordure OpenThread :</strong> <code>sudo ot-ctl dataset active -x</code></li></ul>

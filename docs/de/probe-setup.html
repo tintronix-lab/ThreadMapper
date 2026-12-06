@@ -131,7 +131,7 @@
 <ul><li>neue Firmware aus der App über WLAN übernehmen und von selbst zur vorherigen zurückkehren, wenn die neue nicht startet;</li><li>wo sie Ihrem Netz beigetreten ist, eine Nachricht aus dem WLAN ins Netz und zurück schicken, nacheinander über jeden Border Router, und einen benennen, der aufgeführt ist, aber nicht weiterleitet;</li><li>die Zigbee-Netzwerke auf jedem Kanal neben Ihrem Thread-Netz auflisten;</li><li>an einer Powerbank von Raum zu Raum mitgehen und sagen, welche Router sie in jedem Raum hört;</li><li>einige Minuten lang jeden Frame auf dem Kanal Ihres Netzes aufzeichnen, als Datei für Wireshark: Nachrichten bleiben verschlüsselt, und die Datei zeigt, wer wem wann und wie oft gesendet hat;</li><li>ihre Messwerte über MQTT an Home Assistant senden und, wo sie Ihrem Netz beigetreten ist, warnen, wenn ein Border Router ausfällt.</li></ul>
 <p>Was die Sonde in Ihrem Zuhause lesen kann, ist dasselbe wie oben. Bis ThreadMapper 2.9 erscheint, gibt es hier kein Installationsprogramm für die Ultra: Heute ist der XIAO die Platine, die Sie kaufen.</p>
 <hr>
-<h2>Schritt 1 — Die Firmware installieren</h2>
+<h2 id="step-1">Schritt 1 — Die Firmware installieren</h2>
 <ol><li>Schließen Sie die Platine an den Computer an.</li><li>Klicken Sie unten auf <strong>Firmware der Sonde installieren</strong> und wählen Sie den Port namens <strong>USB JTAG/serial debug unit</strong>.</li><li>Klicken Sie auf <strong>Install ThreadMapper Probe</strong>. Es wird gefragt, ob das Gerät gelöscht werden soll: Bei einer neuen Platine setzen Sie das Häkchen bei <strong>Erase device</strong>. Dann <strong>Next</strong> und <strong>Install</strong>.</li></ol>
 <p>Nur bei einer neuen Platine. Das Löschen nimmt alles mit, was einer Sonde mitgeteilt wurde: ihr WLAN, ihren Schlüssel und ihr Thread-Netzwerk. Eine Sonde, die bereits funktioniert, wird stattdessen aktualisiert (siehe <em>Aktualisieren</em>), und wenn das Installationsprogramm bei einer solchen danach fragt, lassen Sie das Kästchen leer.</p>
 <div class="install">
@@ -149,7 +149,7 @@
 <pre><code>esptool.py --chip esp32c6 write_flash 0x20000 threadmapper-probe.bin</code></pre>
 <p>Die beiden Images sind <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe-full.bin">threadmapper-probe-full.bin</a> und <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe.bin">threadmapper-probe.bin</a>. Öffnen Sie danach den seriellen Port der Platine mit einem beliebigen Terminalprogramm und geben Sie der Sonde ihr WLAN, indem Sie es eintippen (Schritt 2, <em>Ohne die Liste</em>).</p>
 <hr>
-<h2>Schritt 2 — Der Sonde Ihr WLAN geben</h2>
+<h2 id="step-2">Schritt 2 — Der Sonde Ihr WLAN geben</h2>
 <p>Nach einer Erstinstallation mit gesetztem Häkchen bei <strong>Erase device</strong> geht das Installationsprogramm von selbst zu <strong>Configure Wi-Fi</strong> weiter. Sehen Sie stattdessen seine Liste mit Auswahlmöglichkeiten, klicken Sie dort auf <strong>Connect to Wi-Fi</strong>.</p>
 <p>Die Sonde listet die Netzwerke auf, die sie hört.</p>
 <ol><li>Wählen Sie unter <strong>Network</strong> Ihres aus.</li><li>Geben Sie sein Passwort ein.</li><li>Klicken Sie auf <strong>Connect</strong>.</li></ol>
@@ -170,20 +170,20 @@ Restarting to join it. The light stays on once it has.</code></pre>
 <p>Nichts braucht Anführungszeichen, und Buchstaben wie å, ä und ö sind in Ordnung. Die Sonde gibt das Passwort nicht wieder aus. Die Seite dagegen zeigt es an, während Sie tippen, und behält es in ihrem Log, bis Sie das Fenster schließen: Es ist Ihr eigener Bildschirm, schauen Sie also zuerst über Ihre Schulter.</p>
 <p>Bekommt die Sonde ein Netzwerk auf diesem Weg, startet sie neu, um ihm beizutreten, und hat es vorher nicht ausprobiert. Kehrt ihre LED zu einem kurzen Blinken alle zwei Sekunden zurück, hat sie es zehnmal versucht, konnte nicht beitreten und hat das Netzwerk vergessen.</p>
 <hr>
-<h2>Schritt 3 — Die App verbinden</h2>
+<h2 id="step-3">Schritt 3 — Die App verbinden</h2>
 <p>Warten Sie, bis die LED dauerhaft leuchtet. Öffnen Sie auf dem iPhone ThreadMapper und gehen Sie zu <strong>Einstellungen → ThreadMapper-Sonde</strong>. Ist das Telefon im selben WLAN, steht die Sonde unter <strong>In diesem Netzwerk</strong>: Wählen Sie sie aus. <strong>Verbindung testen</strong> sagt dann, was die Sonde ist und wie es um sie steht.</p>
 <p>Listet die App sie nicht auf, fragen Sie die Sonde, wo sie ist: Schließen Sie das Fenster des Installationsprogramms, klicken Sie erneut auf die Installationsschaltfläche, wählen Sie den Port, öffnen Sie <strong>Logs &amp; Console</strong> und geben Sie <code>status</code> ein. Eine der Zeilen ist die Adresse, die Sie in die App eingeben:</p>
 <pre><code>in the app: http://192.168.1.50:8099</code></pre>
 <p>Ihr Router gibt der Sonde vielleicht eines Tages eine andere Adresse. Die App erkennt die Sonde an mehr als ihrer Adresse: Ist die App geöffnet und das Telefon im selben WLAN, findet sie die Sonde von selbst wieder.</p>
 <p>Das Kabel hat seine Arbeit getan. Ziehen Sie die Platine ab und stecken Sie sie an ein Ladegerät, irgendwo in der Mitte des Zuhauses statt hinter dem Router: Die Sonde hört, was in ihrer Nähe ist.</p>
 <hr>
-<h2>Schritt 4 — Ihrem iPhone den Schlüssel geben</h2>
+<h2 id="step-4">Schritt 4 — Ihrem iPhone den Schlüssel geben</h2>
 <p>Eine Sonde ohne Schlüssel antwortet jedem in Ihrem WLAN. Das schließt die Namen der WLAN-Netzwerke ein, die sie hört, und Anfragen, die ihr Funkmodul jeweils für Sekunden vom Kanal Ihres Netzes nehmen.</p>
 <p>Drücken Sie die Taste <strong>B</strong> der Platine zweimal direkt hintereinander. (Nicht <strong>R</strong>: Die startet die Sonde neu.) Die LED blinkt zweimal pro Sekunde, drei Minuten lang oder bis ein Telefon den Schlüssel abgerufen hat. Tippen Sie in der App unter <strong>Einstellungen → ThreadMapper-Sonde</strong> auf <strong>Schlüssel abrufen</strong>.</p>
 <p>Von da an tut die Sonde das, was ihre Funkzeit kostet, nur für ein Telefon, das den Schlüssel hat. Der Schlüssel beweist, wer fragt; er verbirgt nichts. Antworten gehen weiterhin unverschlüsselt über Ihr WLAN, und der Schlüssel ebenso, einmal, wenn ein Telefon ihn erhält.</p>
 <p>Immer nur ein Telefon hat den Schlüssel. Ein zweites Telefon, das ihn erhält, nimmt ihn dem ersten.</p>
 <hr>
-<h2>Schritt 5 — Der Sonde Ihr Thread-Netzwerk geben</h2>
+<h2 id="step-5">Schritt 5 — Der Sonde Ihr Thread-Netzwerk geben</h2>
 <p>Überspringen Sie das, wenn Ihr Zuhause die erste Zeile der Tabelle oben ist.</p>
 <p>Die Sonde tritt einem Thread-Netzwerk mit dessen <em>aktivem Datensatz</em> (Active Dataset) bei, einer Zeichenfolge aus rund zweihundert Hexadezimalziffern, die den Schlüssel des Netzwerks enthält.</p>
 <ul><li><strong>Home Assistant:</strong> Öffnen Sie dessen Thread-Seite, <em>Settings → Connectivity → Thread</em>, oder in älteren Versionen <em>Settings → Devices &amp; services → Thread → Configure</em> (die Menünamen sind die englischen von Home Assistant). Neben Ihrem Netzwerk ist eine Informationstaste, und was sie anzeigt, endet mit <strong>Active dataset TLVs</strong>: Kopieren Sie das. Gehört das Netzwerk zu Apple Home, muss Home Assistant es erst bekommen: Öffnen Sie dieselbe Seite in der Companion-App auf Ihrem iPhone und wählen Sie <em>Send credentials to Home Assistant</em>.</li><li><strong>OpenThread Border Router:</strong> <code>sudo ot-ctl dataset active -x</code></li></ul>

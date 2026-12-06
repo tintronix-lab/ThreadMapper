@@ -131,7 +131,7 @@
 <ul><li>ta emot ny firmware från appen över Wi-Fi, och gå tillbaka till den förra av sig själv om den nya inte startar;</li><li>där den har anslutit till ditt Thread-nät, skicka ett meddelande från Wi-Fi in i nätet och tillbaka genom en gränsrouter i taget, och peka ut en som finns listad men inte routar;</li><li>lista Zigbee-näten på varje kanal bredvid ditt Thread-nät;</li><li>gå från rum till rum på en powerbank, och säga vilka routrar den hör i varje rum;</li><li>fånga varje ram på ditt näts kanal under några minuter, som en fil för Wireshark: meddelandena förblir krypterade, och filen visar vem som skickade till vem, när och hur ofta;</li><li>skicka sina mätvärden till Home Assistant över MQTT och, där den har anslutit till ditt Thread-nät, larma när en gränsrouter går ner.</li></ul>
 <p>Det sonden kan läsa av i ditt hem är detsamma som ovan. Tills ThreadMapper 2.9 är ute finns det inget installationsprogram för Ultra här: det kort du köper i dag är XIAO.</p>
 <hr>
-<h2>Steg 1 — Installera firmwaren</h2>
+<h2 id="step-1">Steg 1 — Installera firmwaren</h2>
 <ol><li>Anslut kortet till datorn.</li><li>Tryck på <strong>Installera sondens firmware</strong> här nedanför och välj porten som heter <strong>USB JTAG/serial debug unit</strong>.</li><li>Tryck på <strong>Install ThreadMapper Probe</strong>. Det frågar om enheten ska raderas: för ett nytt kort kryssar du i <strong>Erase device</strong>. Sedan <strong>Next</strong>, och <strong>Install</strong>.</li></ol>
 <p>Bara för ett nytt kort. Radering tar med sig allt som en sond har fått veta: dess Wi-Fi, dess nyckel och dess Thread-nätverk. En sond som redan fungerar uppdateras i stället (se <em>Uppdatera</em>), och om installationsprogrammet ställer frågan för en sådan lämnar du rutan okryssad.</p>
 <div class="install">
@@ -149,7 +149,7 @@
 <pre><code>esptool.py --chip esp32c6 write_flash 0x20000 threadmapper-probe.bin</code></pre>
 <p>De två avbilderna är <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe-full.bin">threadmapper-probe-full.bin</a> och <a href="https://tintronix-lab.github.io/ThreadMapper/firmware/threadmapper-probe.bin">threadmapper-probe.bin</a>. Öppna sedan kortets seriella port med valfritt terminalprogram, och ge sonden dess Wi-Fi genom att skriva (steg 2, <em>Utan listan</em>).</p>
 <hr>
-<h2>Steg 2 — Ge den ditt Wi-Fi</h2>
+<h2 id="step-2">Steg 2 — Ge den ditt Wi-Fi</h2>
 <p>Efter en första installation, med <strong>Erase device</strong> ikryssat, går installationsprogrammet vidare till <strong>Configure Wi-Fi</strong> av sig självt. Ser du dess lista med val i stället trycker du på <strong>Connect to Wi-Fi</strong> där.</p>
 <p>Sonden visar de nätverk den hör.</p>
 <ol><li>Välj ditt under <strong>Network</strong>.</li><li>Skriv dess lösenord.</li><li>Tryck på <strong>Connect</strong>.</li></ol>
@@ -170,20 +170,20 @@ Restarting to join it. The light stays on once it has.</code></pre>
 <p>Inget behöver citattecken, och bokstäver som å, ä och ö går bra. Sonden visar inte lösenordet. Sidan visar det däremot medan du skriver, och behåller det i sin logg tills du stänger fönstret: det är din egen skärm, så se dig över axeln först.</p>
 <p>Får sonden ett nätverk på det här sättet startar den om för att ansluta, och har inte provat det först. Går lampan tillbaka till en kort blinkning varannan sekund har den försökt tio gånger, inte kunnat ansluta, och glömt nätverket.</p>
 <hr>
-<h2>Steg 3 — Anslut appen</h2>
+<h2 id="step-3">Steg 3 — Anslut appen</h2>
 <p>Vänta tills lampan lyser med fast sken. Öppna ThreadMapper på iPhonen och gå till <strong>Inställningar → ThreadMapper-sond</strong>. Med telefonen på samma Wi-Fi står sonden under <strong>I det här nätverket</strong>: välj den. <strong>Testa anslutning</strong> säger sedan vad sonden är och hur det står till med den.</p>
 <p>Om appen inte visar den frågar du sonden var den är: stäng installationsprogrammets fönster, tryck på installationsknappen igen, välj porten, öppna <strong>Logs &amp; Console</strong> och skriv <code>status</code>. En av raderna är adressen att skriva in i appen:</p>
 <pre><code>in the app: http://192.168.1.50:8099</code></pre>
 <p>Din router kan ge sonden en annan adress en dag. Appen känner igen sonden på mer än dess adress: när den är öppen, och telefonen är i samma Wi-Fi, hittar den sonden igen av sig själv.</p>
 <p>Kabeln har gjort sitt. Koppla loss kortet och sätt det i en laddare, någonstans mitt i hemmet hellre än bakom routern: sonden hör det som finns nära den.</p>
 <hr>
-<h2>Steg 4 — Ge din iPhone nyckeln</h2>
+<h2 id="step-4">Steg 4 — Ge din iPhone nyckeln</h2>
 <p>En sond utan nyckel svarar vem som helst i ditt Wi-Fi. Det gäller också namnen på de Wi-Fi-nät den hör, och förfrågningar som tar dess radio från ditt näts kanal i flera sekunder åt gången.</p>
 <p>Tryck två gånger på kortets knapp <strong>B</strong>, direkt efter varandra. (Inte <strong>R</strong>: den startar om sonden.) Lampan blinkar två gånger i sekunden, i tre minuter eller tills en telefon har hämtat nyckeln. I appen, under <strong>Inställningar → ThreadMapper-sond</strong>, trycker du på <strong>Hämta nyckeln</strong>.</p>
 <p>Därefter gör sonden det som kostar radiotid bara för en telefon som har nyckeln. Nyckeln bevisar vem som frågar; den döljer ingenting. Svaren går fortfarande okrypterade över ditt Wi-Fi, och det gör även nyckeln, en gång, när en telefon får den.</p>
 <p>En telefon i taget har nyckeln. En andra telefon som får den tar den från den första.</p>
 <hr>
-<h2>Steg 5 — Ge den ditt Thread-nätverk</h2>
+<h2 id="step-5">Steg 5 — Ge den ditt Thread-nätverk</h2>
 <p>Hoppa över det här om ditt hem är den första raden i tabellen ovan.</p>
 <p>Sonden ansluter till ett Thread-nätverk med nätverkets <em>aktiva dataset</em>, en sträng på ungefär tvåhundra hexadecimala siffror som innehåller nätverkets nyckel.</p>
 <ul><li><strong>Home Assistant:</strong> öppna dess Thread-sida, <em>Settings → Connectivity → Thread</em>, eller i äldre versioner <em>Settings → Devices &amp; services → Thread → Configure</em> (menynamnen är Home Assistants engelska). Bredvid ditt nätverk finns en informationsknapp, och det den visar slutar med <strong>Active dataset TLVs</strong>: kopiera det. Om nätverket tillhör Apple Home måste Home Assistant få det först: öppna samma sida i Companion-appen på din iPhone och välj <em>Send credentials to Home Assistant</em>.</li><li><strong>OpenThread Border Router:</strong> <code>sudo ot-ctl dataset active -x</code></li></ul>
